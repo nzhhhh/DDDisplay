@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920">
+  <title>Slide 1 — 通知架构</title>
+  <link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+  <div class="slide-viewport" id="slide">
+    <header class="slide-header">
+      <h1 class="slide-title">Intent Display OS · 通知交互架构</h1>
+      <p class="slide-subtitle">基于意图的生成式 AR 眼镜显示 OS<br>通知通道 × 生命周期 双维分类</p>
+    </header>
+
+    <div class="slide-body">
+      <div class="arch-grid">
+        <div class="arch-intro">
+          <div class="card channel-card app">
+            <span class="channel-tag app">通道 A · App Channel</span>
+            <div class="card-title">应用通知</div>
+            <p class="card-desc">
+              来自眼镜 OS 内各 App、系统服务与后台任务。<br>
+              数字世界主动推送 → 类似手机通知与灵动岛。<br>
+              <strong>信息自带语义，不依赖当前注视对象。</strong>
+            </p>
+          </div>
+          <div class="card channel-card context">
+            <span class="channel-tag context">通道 B · Contextual Channel</span>
+            <div class="card-title">情境通知</div>
+            <p class="card-desc">
+              由摄像头画面与场景理解触发，系统感知「用户在看什么」。<br>
+              物理世界被观察 → 由此产生可显示的辅助信息。<br>
+              <strong>显示与视野中的物体 / 场景强关联。</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1; padding: 36px 40px;">
+          <div class="card-label">共享生命周期 · 四态模型（两大通道通用）</div>
+          <div class="lifecycle">
+            <div class="lifecycle-step">
+              <div class="lifecycle-num">1</div>
+              <div class="lifecycle-name">入驻态</div>
+              <div class="lifecycle-en">Ambient</div>
+              <p class="lifecycle-desc">信息已出现，用户尚未关注或决定交互<br>极简 icon / 一句话</p>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-num">2</div>
+              <div class="lifecycle-name">关注态</div>
+              <div class="lifecycle-en">Engaged</div>
+              <p class="lifecycle-desc">用户开始查看，评估是否进一步处理<br>展开卡片 + 可选操作</p>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-num">3</div>
+              <div class="lifecycle-name">过程态</div>
+              <div class="lifecycle-en">Processing</div>
+              <p class="lifecycle-desc">已选择处理，异步任务进行中<br>轻量进度 / 状态提示（可选）</p>
+            </div>
+            <div class="lifecycle-step">
+              <div class="lifecycle-num">4</div>
+              <div class="lifecycle-name">完成态</div>
+              <div class="lifecycle-en">Resolved</div>
+              <p class="lifecycle-desc">处理完毕，给出反馈后退场<br>弱提示 → 自动淡出</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="page-num">01 / 03</span>
+  </div>
+
+  <nav class="nav-bar">
+    <a href="slide1.html" class="active">01 架构</a>
+    <a href="slide2.html">02 应用通知</a>
+    <a href="slide3.html">03 情境通知</a>
+  </nav>
+
+  <script>
+    function fitSlide() {
+      const slide = document.getElementById('slide');
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.96;
+      slide.style.transform = `scale(${scale})`;
+    }
+    fitSlide();
+    window.addEventListener('resize', fitSlide);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') location.href = 'slide2.html';
+    });
+  </script>
+</body>
+</html>

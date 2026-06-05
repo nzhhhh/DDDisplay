@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920">
+  <title>Slide 2 — 应用通知</title>
+  <link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+  <div class="slide-viewport" id="slide">
+    <header class="slide-header">
+      <h1 class="slide-title">应用通知 · App Channel</h1>
+      <p class="slide-subtitle">系统 / App 推送的事件<br>头锚 · 边缘区为主，不依赖世界物体</p>
+    </header>
+
+    <div class="slide-body">
+      <div class="channel-header">
+        <span class="badge app">App Channel</span>
+        <h2>四态显示规范</h2>
+        <p>参考手机通知与灵动岛 Compact → Expanded 逻辑，AR 中保持 Glanceable · 6s 闭环</p>
+      </div>
+
+      <table class="state-table">
+        <thead>
+          <tr>
+            <th>态</th>
+            <th>显示形态</th>
+            <th>锚定 / 位置</th>
+            <th>组件映射</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>入驻态<span class="en">Ambient</span></td>
+            <td><strong>极简 pill</strong>：圆形 icon 或 icon + ≤6 字摘要<br>不展开、不要求操作</td>
+            <td><strong>头锚 · 边缘区</strong>（上缘 / 侧缘）<br>禁止占用中央视觉</td>
+            <td>Badge · CircleIcon</td>
+          </tr>
+          <tr>
+            <td>关注态<span class="en">Engaged</span></td>
+            <td><strong>展开卡片</strong>：2 行正文 + 1–2 个操作项<br>用户注视 / 点击后进入</td>
+            <td><strong>头锚 · 主区</strong>（下三分之一 peripheral）<br>仍不贴世界物体</td>
+            <td>InfoCard · ConfirmChip · ActionHint</td>
+          </tr>
+          <tr>
+            <td>过程态<span class="en">Processing</span></td>
+            <td><strong>轻量状态条</strong>：进度文案 / spinner<br>仅当异步 &gt;1.5s 时出现</td>
+            <td>原卡片下方或<strong>边缘 StatusBar</strong><br>不叠加新的入驻态</td>
+            <td>StatusBar</td>
+          </tr>
+          <tr>
+            <td>完成态<span class="en">Resolved</span></td>
+            <td><strong>弱反馈</strong> 后自动淡出（≈6s）<br>跨设备任务 → Handoff 提示</td>
+            <td>边缘 Badge 一闪即退<br>高风险 → 提醒回电脑确认</td>
+            <td>Badge · HandoffAnchor</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="case-row">
+        <div class="card case-card">
+          <div class="case-label">案例 A · 即时消息</div>
+          <p class="case-flow">
+            <span>入驻</span> 边缘 🔔「微信 · 1 条」→
+            <span>关注</span> 「张三：晚上吃饭吗」+ 忽略 / 回复 →
+            <span>完成</span> 「已发送」淡出
+          </p>
+        </div>
+        <div class="card case-card">
+          <div class="case-label">案例 B · 日程提醒</div>
+          <p class="case-flow">
+            <span>入驻</span> ◎ +「会议 3 分钟后」→
+            <span>关注</span> 卡片「产品评审 · 302 室」+ 加入 / 稍后 →
+            <span>过程</span> 「正在连接…」→
+            <span>完成</span> Badge「已加入」
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <span class="page-num">02 / 03</span>
+  </div>
+
+  <nav class="nav-bar">
+    <a href="slide1.html">01 架构</a>
+    <a href="slide2.html" class="active">02 应用通知</a>
+    <a href="slide3.html">03 情境通知</a>
+  </nav>
+
+  <script>
+    function fitSlide() {
+      const slide = document.getElementById('slide');
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.96;
+      slide.style.transform = `scale(${scale})`;
+    }
+    fitSlide();
+    window.addEventListener('resize', fitSlide);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') location.href = 'slide1.html';
+      if (e.key === 'ArrowRight') location.href = 'slide3.html';
+    });
+  </script>
+</body>
+</html>

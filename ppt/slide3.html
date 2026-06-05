@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920">
+  <title>Slide 3 — 情境通知</title>
+  <link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+  <div class="slide-viewport" id="slide">
+    <header class="slide-header">
+      <h1 class="slide-title">情境通知 · Contextual Channel</h1>
+      <p class="slide-subtitle">摄像头 / 场景理解驱动<br>世界锚为主，随注视对象变化</p>
+    </header>
+
+    <div class="slide-body">
+      <div class="channel-header">
+        <span class="badge context">Contextual Channel</span>
+        <h2>四态显示规范</h2>
+        <p>由「用户在看什么」唤醒，入驻态必须极轻、易 dismiss，避免误触发打扰</p>
+      </div>
+
+      <table class="state-table">
+        <thead>
+          <tr>
+            <th>态</th>
+            <th>显示形态</th>
+            <th>锚定 / 位置</th>
+            <th>组件映射</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>入驻态<span class="en">Ambient</span></td>
+            <td><strong>物体旁小标签</strong> 或边缘指向箭头<br>◎ / 店名 / 「可翻译」等 ≤4 字</td>
+            <td><strong>世界锚（轻）</strong>：POI / 人 / 招牌上方 2D 标签<br>备选：边缘 → 方向提示</td>
+            <td>CircleIcon · 极简 InfoCard</td>
+          </tr>
+          <tr>
+            <td>关注态<span class="en">Engaged</span></td>
+            <td><strong>标签展开</strong> 或吸附至头锚<br>结构化信息 + 导航 / 收藏 / 翻译等</td>
+            <td>持续注视 → <strong>世界锚放大</strong><br>需阅读 / 决策 → 拉回<strong>头锚主区</strong></td>
+            <td>InfoCard · ConfirmChip · DirectionArrow</td>
+          </tr>
+          <tr>
+            <td>过程态<span class="en">Processing</span></td>
+            <td>边缘 StatusBar + 原物体<strong>弱高亮</strong><br>识别 / 翻译 / 建锚等异步场景</td>
+            <td>世界锚保留占位 + 边缘进度条<br>禁止遮挡用户正在看的区域</td>
+            <td>StatusBar · PathHint</td>
+          </tr>
+          <tr>
+            <td>完成态<span class="en">Resolved</span></td>
+            <td>物体旁 ✓ 或短文案，1–2s 后缩回 / 消失<br>瞬时结果可跳过过程态</td>
+            <td>世界锚更新 → 淡出<br>或边缘 Badge「已加入行程」</td>
+            <td>Badge · 世界锚标签更新</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="case-row">
+        <div class="card case-card">
+          <div class="case-label">案例 A · 旅行 · POI 识别</div>
+          <p class="case-flow">
+            <span>入驻</span> 建筑旁「◎ 故宫」→
+            <span>关注</span> 「故宫博物院 · 4.8 · 320m」+ 导航 →
+            <span>完成</span> 标签「已加入行程」→ 淡出
+          </p>
+        </div>
+        <div class="card case-card">
+          <div class="case-label">案例 B · 社交 · 识人 + 菜单翻译</div>
+          <p class="case-flow">
+            <span>入驻</span> 人物旁「李明 · 同事」→
+            <span>关注</span> 注视菜单 →「可翻译」→
+            <span>过程</span> 「识别菜单中…」→
+            <span>完成</span> 世界锚「已翻译 12 项」
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <span class="page-num">03 / 03</span>
+  </div>
+
+  <nav class="nav-bar">
+    <a href="slide1.html">01 架构</a>
+    <a href="slide2.html">02 应用通知</a>
+    <a href="slide3.html" class="active">03 情境通知</a>
+  </nav>
+
+  <script>
+    function fitSlide() {
+      const slide = document.getElementById('slide');
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.96;
+      slide.style.transform = `scale(${scale})`;
+    }
+    fitSlide();
+    window.addEventListener('resize', fitSlide);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') location.href = 'slide2.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intent Display OS — AR Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <nav class="tabs" role="tablist">
+        <div class="tab-indicator" aria-hidden="true"></div>
+        <button class="tab active" role="tab" aria-selected="true" data-index="0">出行</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="1">社交</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="2">听课</button>
+        <button class="tab" role="tab" aria-selected="false" data-index="3">旅游</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="content-column">
+        <section class="scene-section">
+          <div class="scene-stage" id="sceneStage">
+            <div class="gaze-cursor" id="gazeCursor" aria-hidden="true"></div>
+            <div class="scene-frame" id="sceneFrame">
+              <div class="scene-parallax" id="sceneParallax">
+              <div class="scene-track" id="sceneTrack">
+                <div class="scene-slide-cell">
+                  <img class="scene-slide" src="出行.png" alt="出行场景">
+                </div>
+                <div class="scene-slide-cell">
+                  <img class="scene-slide" src="社交.png" alt="社交场景">
+                </div>
+                <div class="scene-slide-cell">
+                  <img class="scene-slide" src="听课.png" alt="听课场景">
+                </div>
+                <div class="scene-slide-cell">
+                  <img class="scene-slide" src="旅行.png" alt="旅游场景">
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <div class="glasses-overlay">
+              <div class="glasses-wrap">
+                <img src="眼镜.png" alt="" class="glasses-frame" draggable="false">
+                <div class="lens-viewport" id="lensViewport"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>组件库</h2>
+              <p class="panel-hint">点击显示组件，在镜片上拖拽移动 · 右下角缩放 · 保存布局</p>
+            </div>
+            <div class="panel-actions">
+              <button class="btn-secondary" id="resetLayouts">重置布局</button>
+              <button class="btn-primary" id="saveLayouts">保存布局</button>
+              <button class="btn-clear" id="clearAll">清除全部</button>
+            </div>
+          </div>
+          <ul class="component-list" id="componentList"></ul>
+          <div class="emoji-picker" id="emojiPicker" hidden>
+            <span class="emoji-picker-label">选择 Emoji 图标</span>
+            <div class="emoji-picker-grid" id="emojiPickerGrid"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/scene-gaze.js"></script>
+</body>
+</html>
